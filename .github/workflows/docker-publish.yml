@@ -43,7 +43,7 @@ jobs:
             type=sha
 
       - name: Build & push dev image to GHCR
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: docker/app/Dockerfile
@@ -57,7 +57,7 @@ jobs:
 
       - name: Build & push production image (when ./app/Cargo.toml exists)
         if: hashFiles('app/Cargo.toml') != ''
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: docker/app/Dockerfile
