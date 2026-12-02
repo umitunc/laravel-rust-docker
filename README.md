@@ -6,6 +6,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Docker Compose](https://img.shields.io/badge/Docker%20Compose-v2-2496ED?logo=docker&logoColor=white)](compose.yaml)
+[![GHCR](https://img.shields.io/badge/GHCR-laravel--rust--docker-2088FF?logo=github&logoColor=white)](https://github.com/umitunc/laravel-rust-docker/pkgs/container/laravel-rust-docker)
+[![DevContainer](https://img.shields.io/badge/Dev%20Container-Ready-007ACC?logo=visualstudiocode&logoColor=white)](.devcontainer/devcontainer.json)
 [![Rust](https://img.shields.io/badge/Rust-1.99%2B-orange?logo=rust&logoColor=white)](docker/app/Dockerfile)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)](compose.yaml)
 [![Valkey](https://img.shields.io/badge/Valkey-8-6C5CE7)](compose.yaml)
@@ -63,7 +65,7 @@ flowchart LR
 ### macOS & Linux
 
 ```bash
-git clone https://github.com/your-username/laravel-rust-docker.git
+git clone https://github.com/umitunc/laravel-rust-docker.git
 cd laravel-rust-docker
 chmod +x scripts/setup.sh
 ./scripts/setup.sh
@@ -72,10 +74,14 @@ chmod +x scripts/setup.sh
 ### Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/your-username/laravel-rust-docker.git
+git clone https://github.com/umitunc/laravel-rust-docker.git
 cd laravel-rust-docker
 .\scripts\setup.ps1
 ```
+
+### VS Code / Cursor Dev Container (1-Click Cloud or Local IDE)
+
+Open the cloned folder in VS Code or Cursor and click **"Reopen in Container"** — [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json) automatically attaches you to the `app` service with Rust, Laravel CLI, PostgreSQL 17, and Valkey 8 pre-wired.
 
 > **Already have a Laravel for Rust project?**
 > Place it in `./app` or set `APP_PATH=/path/to/your/laravel-rust-app` in `.env`, then run `docker compose up -d --build`.

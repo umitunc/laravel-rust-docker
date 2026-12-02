@@ -1,0 +1,29 @@
+{
+  "name": "Laravel for Rust (Docker Compose)",
+  "dockerComposeFile": ["../compose.yaml", "../compose.override.yaml"],
+  "service": "app",
+  "workspaceFolder": "/app",
+  "forwardPorts": [8000, 5173, 5432, 6379],
+  "portsAttributes": {
+    "8000": { "label": "Laravel for Rust App" },
+    "5173": { "label": "Vite Plus HMR" },
+    "5432": { "label": "PostgreSQL 17" },
+    "6379": { "label": "Valkey 8" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml",
+        "bradlc.vscode-tailwindcss",
+        "ms-azuretools.vscode-docker",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "rust-analyzer.cargo.features": "all",
+        "editor.formatOnSave": true
+      }
+    }
+  },
+  "postCreateCommand": "bash -c 'if [ ! -f /app/Cargo.toml ]; then echo \"Run ./scripts/setup.sh to scaffold your Laravel for Rust app\"; fi'"
+}
