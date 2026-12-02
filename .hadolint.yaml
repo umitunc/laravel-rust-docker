@@ -1,0 +1,2 @@
+ignored:
+  - DL3008 # Do not pin apt-get package versions in starter templates

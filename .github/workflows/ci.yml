@@ -11,7 +11,7 @@ jobs:
     name: Validate Docker Compose Configurations
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Create temporary .env for validation
         run: cp .env.example .env
@@ -37,18 +37,17 @@ jobs:
     name: Lint Dockerfile (Hadolint)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: hadolint/hadolint-action@v3.1.0
+      - uses: actions/checkout@v7
+      - uses: hadolint/hadolint-action@v3.5.0
         with:
           dockerfile: docker/app/Dockerfile
+          config: .hadolint.yaml
           failure-threshold: warning
 
   lint-scripts:
     name: Lint Shell Scripts (ShellCheck)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run ShellCheck
-        uses: ludeeus/action-shellcheck@master
-        with:
-          scandir: "."
+        run: shellcheck docker/app/entrypoint.sh docker/app/scheduler.sh scripts/setup.sh

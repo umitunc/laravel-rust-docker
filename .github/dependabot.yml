@@ -4,10 +4,16 @@ updates:
     directory: "/docker/app"
     schedule:
       interval: "weekly"
+    groups:
+      docker-images:
+        patterns: ["*"]
     labels: ["dependencies", "docker"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      github-actions:
+        patterns: ["*"]
     labels: ["dependencies", "ci"]

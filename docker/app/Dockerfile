@@ -7,13 +7,15 @@
 #   - `production`: Minimal Debian slim image with compiled binary & built assets
 # ==============================================================================
 
-ARG RUST_VERSION=1.99
+ARG RUST_IMAGE=rust:bookworm
 ARG NODE_VERSION=22
 
 # ------------------------------------------------------------------------------
 # Stage 1: Base Rust toolchain + cargo-chef
 # ------------------------------------------------------------------------------
-FROM rust:${RUST_VERSION}-bookworm AS base
+FROM ${RUST_IMAGE} AS base
+
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
@@ -21,9 +23,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     pkg-config \
     libssl-dev \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN cargo install cargo-chef --locked
+    && rm -rf /var/lib/apt/lists/* \
+    && cargo install cargo-chef --locked
 
 WORKDIR /app
 
@@ -36,14 +37,10 @@ ARG NODE_VERSION
 
 RUN curl -fsSL "https://deb.nodesource.com/setup_${NODE_VERSION}.x" | bash - \
     && apt-get install -y --no-install-recommends nodejs \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install Laravel CLI for `laravel dev`, `laravel migrate`, `laravel queue:work`, etc.
-RUN curl -fsSL https://laravel.com/install.sh | sh \
-    && ln -sf /root/.laravel/bin/laravel /usr/local/bin/laravel
-
-# Optional fast file watcher for Rust hot-reloading inside containers
-RUN cargo install cargo-watch --locked
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -fsSL https://laravel.com/install.sh | sh \
+    && ln -sf /root/.laravel/bin/laravel /usr/local/bin/laravel \
+    && cargo install cargo-watch --locked
 
 # Copy container lifecycle scripts
 COPY docker/app/entrypoint.sh /usr/local/bin/entrypoint.sh
@@ -131,17 +128,13 @@ COPY --from=builder /usr/local/bin/laravel-app /usr/local/bin/laravel-app
 COPY --from=frontend-builder /app/public ./public
 COPY --from=builder /app/resources/views ./resources/views
 
-# Ensure writable storage & bootstrap directories exist
-RUN mkdir -p storage/app/private storage/app/public storage/logs bootstrap/ssr \
-    && chown -R laravel:laravel /app
-
-# Optional SSR bundle copy (only if built)
+# Ensure writable storage & bootstrap directories exist, copy optional SSR & lifecycle scripts
 COPY --from=frontend-builder /app/bootstrap/ ./bootstrap/
-
-# Copy lifecycle scripts
 COPY docker/app/entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY docker/app/scheduler.sh /usr/local/bin/scheduler.sh
-RUN chmod +x /usr/local/bin/entrypoint.sh /usr/local/bin/scheduler.sh
+RUN mkdir -p storage/app/private storage/app/public storage/logs bootstrap/ssr \
+    && chown -R laravel:laravel /app \
+    && chmod +x /usr/local/bin/entrypoint.sh /usr/local/bin/scheduler.sh
 
 ENV APP_ENV=production \
     APP_DEBUG=false \

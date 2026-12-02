@@ -17,11 +17,12 @@ fi
 
 # Wait for TCP dependency if WAIT_FOR_HOSTS is provided (e.g., "postgres:5432 valkey:6379")
 if [ -n "${WAIT_FOR_HOSTS:-}" ]; then
-    for host_port in $WAIT_FOR_HOSTS; do
+    read -ra _wait_hosts <<< "$WAIT_FOR_HOSTS"
+    for host_port in "${_wait_hosts[@]}"; do
         host="${host_port%%:*}"
         port="${host_port##*:}"
         echo "[entrypoint] Waiting for ${host}:${port}..."
-        for i in $(seq 1 30); do
+        for ((i = 1; i <= 30; i++)); do
             if (echo > "/dev/tcp/${host}/${port}") >/dev/null 2>&1; then
                 echo "[entrypoint] ${host}:${port} is ready."
                 break
